@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    //? if >=1.21.2 {
+    "minopp:mino_table",
+    "minecraft:iron_helmet",
+    "minecraft:redstone_torch"
+    //? } else {
+    /*{ "item": "minopp:mino_table" },
+    { "item": "minecraft:iron_helmet" },
+    { "item": "minecraft:redstone_torch" }
+    *///? }
+  ],
+  "result": {
+    //? if >=1.20.5
+    "id": "minopp:auto_player",
+    //? if <1.20.5
+    //"item": "minopp:auto_player",
+    "count": 1
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "_G_",
+    " L "
+  ],
+  "key": {
+    //? if >=1.21.2 {
+    "P": "minecraft:paper",
+    "_": "#minecraft:wooden_slabs",
+    "G": "#minecraft:wool",
+    "L": "#minecraft:logs"
+    //? } else {
+    /*"P": { "item": "minecraft:paper" },
+    "_": { "tag": "minecraft:wooden_slabs" },
+    "G": { "tag": "minecraft:wool" },
+    "L": { "tag": "minecraft:logs" }
+    *///?}
+  },
+  "result": {
+    //? if >=1.20.5
+    "id": "minopp:mino_table",
+    //? if <1.20.5
+    //"item": "minopp:mino_table",
+    "count": 1
+  }
+}
