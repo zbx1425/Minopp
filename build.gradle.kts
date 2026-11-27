@@ -236,7 +236,7 @@ fletchingTable {
         }
         matching("data/minopp/loot_table/(**)") {
             if (sc.eval(sc.current.version, "<1.21")) {
-                into("../loot_tables")
+                into("/data/minopp/loot_tables/$1")
             }
         }
     }
