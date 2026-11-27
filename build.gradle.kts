@@ -1,6 +1,7 @@
 plugins {
     id("dev.kikugie.stonecutter")
     id("dev.isxander.modstitch.base") version "0.8.5"
+    alias(ft.plugins.default)
 
     `maven-publish`
 }
@@ -221,6 +222,24 @@ fun <T> prop(property: String, required: Boolean = false, ifNull: () -> String? 
         ?: ifNull())
         .let { if (required && it == null) error("Property $property is required") else it }
         ?.let(block)
+}
+
+fletchingTable {
+    relocate.configure(sourceSets.main.get()) {
+        matching("data/minopp/recipe/(*).json5") {
+            with(Json5ToJson)
+            if (sc.eval(sc.current.version, ">=1.21")) {
+                into("./$1.json")
+            } else {
+                into("../recipes/$1.json")
+            }
+        }
+        matching("data/minopp/loot_table/(**)") {
+            if (sc.eval(sc.current.version, "<1.21")) {
+                into("../loot_tables")
+            }
+        }
+    }
 }
 
 publishing {
